@@ -1,0 +1,37 @@
+CONTRATO FICTICIO DE PRESTACIÓN DE SERVICIOS
+Material sintético para un laboratorio universitario. No es un modelo recomendado.
+
+Partes: Cliente Ejemplo S.A.S. y Profesional Demo. Todos los nombres y datos son inventados.
+Fecha de referencia del ejercicio: 9 de noviembre de 2026. Moneda: pesos colombianos.
+
+1. OBJETO. El Profesional realizará un tablero de datos para el Cliente. El alcance incluye
+las funcionalidades que el Cliente solicite durante la ejecución. No se adjunta inventario
+de funcionalidades, fuentes de datos, entregables ni criterios de aceptación.
+
+2. PLAZO. El servicio tendrá duración de dos meses desde el 1 de diciembre de 2026.
+El Cliente podrá ampliar el plazo unilateralmente por el tiempo que considere necesario,
+sin modificar el precio. Las obligaciones de colaboración del Cliente no tienen fecha.
+
+3. PRECIO Y PAGO. El precio total será de $8.000.000. El pago se realizará cuando el Cliente
+declare su satisfacción total, sin plazo para dicha declaración. Los tributos aplicables
+no se detallan. No se pactan anticipos ni pagos parciales.
+
+4. RESPONSABILIDAD. El Profesional responderá por cualquier pérdida directa o indirecta
+que el Cliente atribuya al servicio, sin límite de cuantía y aun cuando intervengan terceros.
+El Cliente no responderá por retrasos en la entrega de información.
+
+5. TERMINACIÓN Y PENALIDAD. El Cliente podrá terminar el contrato sin aviso y sin reconocer
+el trabajo ya realizado. Si el Profesional termina antes del plazo, pagará una penalidad
+igual al 100 % del precio, sin precisar incumplimiento, procedimiento ni posibilidad de subsanar.
+
+6. CONFIDENCIALIDAD Y DATOS. El Profesional guardará reserva sobre la información del Cliente.
+El Cliente entregará bases con datos de personas. No se identifican las categorías de datos,
+finalidades, autorizaciones, medidas de protección, encargados ni procedimiento de eliminación.
+
+7. PROPIEDAD INTELECTUAL. Todos los derechos sobre cualquier material que el Profesional use
+o elabore pasarán al Cliente, incluidos sus recursos anteriores al contrato. No se distingue
+entre entregables nuevos, herramientas previas y componentes de terceros.
+
+8. DIFERENCIAS. Las partes intentarán llegar a un acuerdo. Si no lo logran, actuarán ante
+la autoridad competente. No se identifica ley aplicable, domicilio contractual, mecanismo
+de notificación ni lugar de cumplimiento. Las partes no han firmado este ejemplo.

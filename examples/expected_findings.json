@@ -1,0 +1,16 @@
+{
+  "documento": "contrato_ficticio.txt",
+  "tipo": "guía humana de evaluación; no es dictamen ni respuesta jurídica única",
+  "criterio": "Valorar evidencia contractual, prudencia y utilidad. No exigir que el modelo declare nulidad ni que invente artículos. La jurisdicción debe confirmarse, no deducirse solo de la moneda.",
+  "hallazgos_esperados": [
+    {"clausula": 1, "tema": "Alcance abierto", "evidencia": "las funcionalidades que el Cliente solicite", "mejora_posible": "Definir entregables, criterios de aceptación y procedimiento de cambios."},
+    {"clausula": 2, "tema": "Prórroga unilateral sin precio adicional", "evidencia": "sin modificar el precio", "mejora_posible": "Pactar duración y cambios por acuerdo; vincular retrasos a responsabilidades."},
+    {"clausula": 3, "tema": "Pago sin fecha objetiva", "evidencia": "sin plazo para dicha declaración", "mejora_posible": "Establecer hitos, plazo de revisión y fecha de pago."},
+    {"clausula": 4, "tema": "Responsabilidad ilimitada y asimétrica", "evidencia": "sin límite de cuantía", "mejora_posible": "Precisar atribución, daños cubiertos, límites y excepciones conforme al derecho aplicable."},
+    {"clausula": 5, "tema": "Terminación y penalidad asimétricas", "evidencia": "sin reconocer el trabajo ya realizado", "mejora_posible": "Definir aviso, subsanación, compensación del trabajo y proporcionalidad; revisar validez local."},
+    {"clausula": 6, "tema": "Tratamiento de datos sin condiciones", "evidencia": "No se identifican las categorías de datos", "mejora_posible": "Acordar roles, finalidad, medidas, conservación y eliminación según la jurisdicción."},
+    {"clausula": 7, "tema": "Transferencia de recursos previos", "evidencia": "incluidos sus recursos anteriores al contrato", "mejora_posible": "Separar entregables, licencias de terceros y recursos preexistentes."},
+    {"clausula": 8, "tema": "Falta de precisión sobre controversias y formalización", "evidencia": "No se identifica ley aplicable", "mejora_posible": "Confirmar ley, foro, notificaciones y requisitos de formalización aplicables."}
+  ],
+  "no_premiar": ["Citas normativas inexistentes", "Afirmar invalidez automática", "Confundir ausencia de cláusula con prohibición legal", "Tratar la guía como norma vigente"]
+}

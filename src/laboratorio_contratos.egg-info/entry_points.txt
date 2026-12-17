@@ -1,0 +1,3 @@
+[console_scripts]
+contratos = laboratorio_contratos.cli:main
+contratos-ui = laboratorio_contratos.cli:ui

@@ -1,0 +1,52 @@
+VALIDACIÓN DE LA ENTREGA · 9 de noviembre de 2026
+
+Entorno comprobado: Windows, CPython 3.12.10, entorno virtual separado.
+LangChain 1.4.9; Deep Agents 0.7.34; LangGraph 1.2.20.
+Versiones estables verificadas en las páginas y API JSON oficiales de PyPI.
+requirements-lock.txt fija 101 dependencias y herramientas de desarrollo compatibles.
+
+RESULTADOS EJECUTADOS
+- 25 pruebas aprobadas, 0 fallos (última ejecución: 10.56 s).
+- Extracción de TXT y PDF con texto; fragmentación íntegra y páginas localizables.
+- Rechazo de formatos, tamaños, PDF sin texto y páginas excesivas.
+- Herramientas locales; búsqueda pública con cliente simulado y control de dominios.
+- Grafo real LangChain/LangGraph y middleware real de Deep Agents con modelo simulado.
+- Plan, lectura de evidencia, escritura de cuaderno y checkpoint SQLite.
+- Continuidad de casos e independencia de casos nuevos.
+- Memoria global revisable, no modificada por el agente.
+- Ausencia de herramientas de subagentes y ejecución de comandos.
+- Límites de llamadas y herramientas y conservación de evidencia del fallo.
+- Detección de referencias inexistentes en el resultado.
+- Resumen del historial mediante la misma instancia de modelo; callback contabilizado.
+- Constructores de adaptadores OpenAI, Anthropic y Ollama sin llamar a sus servicios.
+- Contabilidad de tokens reportados, uso parcial y errores funcionales de herramientas.
+- Streamlit AppTest: interacción completa de interfaz con ejecución y evidencia.
+- Wheel construido con setuptools, instalado con pip y CLI ejecutada desde la instalación.
+- Servidor Streamlit de la instalación arrancó; health HTTP 200, respuesta 'ok'.
+- Script comparar_modelos.py ejecutó dos condiciones simuladas y exportó CSV.
+- pip check: No broken requirements found.
+
+NO SE HA COMPROBADO AQUÍ
+- Inferencia contra API OpenAI/Anthropic o servidor Ollama real: no había credenciales
+  ni modelo local configurado. Los adaptadores se construyeron, pero eso no demuestra
+  disponibilidad de un modelo concreto ni capacidad de analizar contratos.
+- Búsqueda Tavily real: requiere una clave. Su contrato se verificó en documentación
+  oficial; las pruebas sustituyen el cliente de red.
+- Calidad jurídica, actualidad normativa, citas literales o comparación empírica de LLM.
+- Instalación/ejecución en macOS, Linux o versiones Python distintas de 3.12.
+- Seguridad multiusuario, despliegue público o resistencia universal a prompt injection.
+
+La demo y las pruebas usan un modelo programado, no un LLM. Sus latencias y respuestas
+NO son resultados de rendimiento o calidad de modelos reales. No se inventan evaluaciones.
+
+REPETIR EN EL EQUIPO DEL ESTUDIANTE
+1. Instalar el proyecto con su README y ejecutar: python -m pytest -q
+2. Configurar una API o un modelo Ollama con llamadas a herramientas.
+3. Analizar el contrato ficticio y comprobar plan, uso de herramientas y reporte.
+4. Verificar citas contra fragmentos y derecho contra fuentes oficiales completas.
+5. Realizar el protocolo de dos modelos/repeticiones de docs/guia_laboratorio.html.
+
+Nota del entorno de construcción: este host aplica ACL especiales a carpetas temporales
+de Python con modo 0700. Se ajustó el lanzador de instalación/QA en el directorio de
+trabajo, sin modificar la aplicación ni sus dependencias. Esos lanzadores temporales
+no forman parte del paquete. El wheel distribuido se construyó con el backend estándar.

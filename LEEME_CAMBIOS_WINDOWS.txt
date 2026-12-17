@@ -1,0 +1,33 @@
+LABORATORIO DE CONTRATOS - VERSION MEJORADA
+
+CAMBIOS:
+1. harness.py: plan al principio, cierre de tareas antes del informe,
+   y status incomplete si no hay citas [Dnnn].
+2. tools.py: nueva herramienta leer_contrato_completo paginada,
+   con IDs, paginas y texto. No reemplaza leer_fragmento.
+3. models.py: timeout por peticion de 60 a 300 s segun max_seconds.
+4. tests/test_tools.py: pruebas para la herramienta nueva.
+
+INSTALACION EN WINDOWS (PowerShell):
+1. Cierra la interfaz Streamlit.
+2. Haz copia de seguridad de tu carpeta original.
+3. Extrae este ZIP en una carpeta NUEVA (no sobreescribas tu proyecto).
+4. Copia tus archivos .env y la carpeta datos_laboratorio de tu proyecto
+   anterior a la carpeta nueva. Nunca compartas .env.
+5. Entra en la carpeta nueva (la que contiene pyproject.toml).
+6. Si tu entorno .venv anterior es compatible, copialo a la carpeta nueva;
+   de lo contrario crea uno nuevo y reinstala dependencias.
+7. Activa el entorno:
+   .\.venv\Scripts\Activate.ps1
+8. Instala el proyecto en modo editable:
+   python -m pip install -e .
+9. Ejecuta pruebas:
+   python -m pytest -q
+10. Inicia la interfaz:
+   python -m streamlit run src/laboratorio_contratos/app.py
+
+IMPORTANTE:
+- No se garantiza estado completed: el modelo debe terminar las tareas
+  realmente realizadas. Nunca se falsea el estado.
+- Un timeout mayor NO resuelve por si solo tareas pendientes.
+- Haz una ejecucion nueva para comparar con la linea base anterior.

@@ -1,0 +1,180 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Laboratorio de agentes · Análisis de contratos</title>
+<style>
+:root{--ink:#172d3a;--muted:#526873;--teal:#087e82;--pale:#eaf6f4;--line:#d8e3e6;--gold:#f1b94e}
+*{box-sizing:border-box}body{margin:0;background:#f2f5f6;color:var(--ink);font:16px/1.55 system-ui,-apple-system,"Segoe UI",sans-serif}main{max-width:1080px;margin:auto;background:white;padding:56px 64px}header{border-top:8px solid var(--teal);padding-top:28px;margin-bottom:38px}.eyebrow{font-size:12px;font-weight:800;letter-spacing:.16em;text-transform:uppercase;color:var(--teal)}h1{font-size:42px;line-height:1.12;max-width:790px;margin:13px 0 18px}h2{font-size:26px;margin:38px 0 12px;padding-bottom:8px;border-bottom:1px solid var(--line)}h3{font-size:18px;margin:24px 0 8px}p{margin:10px 0}a{color:#006b76}code{background:#edf2f4;border-radius:4px;padding:2px 5px;font-size:.9em}pre{background:#142e3a;color:#f3fbff;border-radius:8px;padding:18px;overflow:auto;line-height:1.45}pre code{background:none;padding:0}.lead{font-size:19px;color:var(--muted)}.meta{font-size:13px;color:var(--muted)}.note{border-left:5px solid var(--teal);background:var(--pale);padding:14px 18px;margin:20px 0}.warn{border-left-color:var(--gold);background:#fff7e5}.grid{display:grid;grid-template-columns:1fr 1fr;gap:15px}.card{border:1px solid var(--line);border-radius:8px;padding:15px}.card h3{margin:0 0 7px}.flow{display:flex;align-items:stretch;gap:7px;margin:20px 0}.step{flex:1;padding:14px 10px;background:var(--pale);border-top:4px solid var(--teal);font-size:13px}.step strong{display:block;font-size:15px;margin-bottom:4px}.arrow{align-self:center;color:var(--teal);font-size:23px}.loop{text-align:center;font-size:13px;color:var(--muted)}table{width:100%;border-collapse:collapse;margin:16px 0;font-size:14px}th{text-align:left;background:#edf5f5;padding:10px;border-bottom:2px solid var(--teal)}td{padding:10px;vertical-align:top;border-bottom:1px solid var(--line)}ul,ol{padding-left:24px}li{margin:6px 0}.small{font-size:13px;color:var(--muted)}.tag{display:inline-block;background:var(--pale);border:1px solid #b6d9d6;padding:3px 9px;border-radius:20px;margin:2px;font-size:12px}footer{border-top:2px solid var(--line);margin-top:35px;padding-top:18px;font-size:12px;color:var(--muted)}@media(max-width:760px){main{padding:28px 20px}h1{font-size:32px}.grid{grid-template-columns:1fr}.flow{display:block}.arrow{display:block;text-align:center;transform:rotate(90deg)}table{font-size:12px}td,th{padding:7px}}@media print{@page{size:A4;margin:16mm}body{background:white;font-size:10pt}main{max-width:none;padding:0}header{margin-bottom:20px}h1{font-size:28pt}h2{font-size:17pt;break-after:avoid}h3{break-after:avoid}p,li{orphans:3;widows:3}.card,.note,.flow,tr{break-inside:avoid}table{font-size:9pt}a{color:inherit}pre{white-space:pre-wrap}footer{font-size:8pt}}
+</style>
+</head>
+<body><main>
+<header>
+<div class="eyebrow">Ciencia de datos · Guía de estudio y evaluación</div>
+<h1>Un agente que analiza contratos y deja evidencia de su recorrido</h1>
+<p class="lead">Laboratorio pequeño para estudiar herramientas, planificación, contexto, memoria y control. El objeto de evaluación es tanto el código como la calidad de lo que produce.</p>
+<p><span class="tag">Un agente</span> <span class="tag">Python</span> <span class="tag">LangChain 1.4.9</span> <span class="tag">Deep Agents 0.7.34</span> <span class="tag">Modelos intercambiables</span></p>
+<p class="meta">Versión docente: 9 de noviembre de 2026. Las versiones fijadas permiten repetir el laboratorio; una actualización posterior debe volver a comprobarse.</p>
+</header>
+
+<section>
+<h2>1. Qué se aprende y qué se entrega</h2>
+<p>Al terminar, el estudiante debe poder seguir una solicitud desde la interfaz hasta una llamada al modelo, explicar por qué se ejecuta una herramienta, localizar dónde se guarda el estado y demostrar cómo un límite impuesto por código puede detener al agente.</p>
+<div class="grid">
+<div class="card"><h3>Producto funcional</h3><p>Un análisis preliminar con hallazgos, referencias a fragmentos del contrato, incertidumbres y preguntas para revisión. La jurisdicción y la posición de la parte interesada deben declararse.</p></div>
+<div class="card"><h3>Producto académico</h3><p>Una comparación reproducible de dos modelos, con trazas, mediciones, revisión humana y argumentos ligados a la evidencia. Una demostración simulada ayuda a entender el ciclo; no mide la capacidad de un LLM.</p></div>
+</div>
+<div class="note warn"><strong>Alcance jurídico.</strong> La aplicación apoya el estudio y la revisión preliminar. Encontrar una cláusula o citar una URL no verifica su interpretación, vigencia ni aplicabilidad. Las conclusiones requieren revisión humana competente y fuentes de la jurisdicción correspondiente.</div>
+</section>
+
+<section>
+<h2>2. Modelo, agente, harness y runtime</h2>
+<table><thead><tr><th>Concepto</th><th>Responsabilidad en este laboratorio</th><th>Cómo observarlo</th></tr></thead><tbody>
+<tr><td><strong>Modelo</strong></td><td>Recibe mensajes y propone texto o llamadas a herramientas. Se selecciona su proveedor e identificador.</td><td>Compare dos ejecuciones con el mismo contrato y configuración.</td></tr>
+<tr><td><strong>Agente</strong></td><td>El sistema completo persigue el objetivo mediante ciclos de decisión, acción y observación.</td><td>Una salida de herramienta se incorpora a la siguiente decisión.</td></tr>
+<tr><td><strong>Harness</strong></td><td>Compone instrucciones, herramientas, planificación, memoria, reducción de contexto y límites operativos.</td><td>Lea la construcción de <code>create_agent</code> y sus middleware en <code>harness.py</code>.</td></tr>
+<tr><td><strong>Runtime</strong></td><td>LangGraph ejecuta las transiciones del grafo y utiliza el checkpointer para conservar el estado.</td><td>Observe los eventos y la continuidad del caso guardado.</td></tr>
+</tbody></table>
+<p>Se compone un único agente con <code>create_agent</code> de LangChain. Deep Agents aporta su middleware de archivos. Esta elección deja visibles las piezas del harness y evita añadir delegación o subagentes. Una llamada del mismo modelo para resumir contexto es una operación auxiliar, no un segundo agente autónomo.</p>
+<div class="flow" aria-label="Ciclo del agente">
+<div class="step"><strong>1 · Preparar</strong>Objetivo, reglas, preferencias y evidencia seleccionada.</div><div class="arrow">→</div>
+<div class="step"><strong>2 · Proponer</strong>El modelo redacta o solicita una herramienta.</div><div class="arrow">→</div>
+<div class="step"><strong>3 · Controlar</strong>Esquema, límites y capacidades disponibles.</div><div class="arrow">→</div>
+<div class="step"><strong>4 · Ejecutar</strong>Herramienta y resultado o error controlado.</div><div class="arrow">→</div>
+<div class="step"><strong>5 · Conservar</strong>Observación, plan, estado, traza y métricas.</div>
+</div>
+<p class="loop">La observación vuelve al paso 1; una respuesta final, un error o un límite pueden cerrar el ciclo.</p>
+</section>
+
+<section>
+<h2>3. Lea el código en este orden</h2>
+<table><thead><tr><th>Archivo</th><th>Pregunta que debe responder</th></tr></thead><tbody>
+<tr><td><code>models.py</code></td><td>¿Cómo se construye un modelo intercambiable? ¿Qué ocurre si falta una clave o el modelo no soporta herramientas?</td></tr>
+<tr><td><code>documents.py</code></td><td>¿Cómo se extrae el texto, se limita el tamaño y se asignan identificadores y páginas a los fragmentos?</td></tr>
+<tr><td><code>tools.py</code></td><td>¿Qué argumentos admite cada herramienta y qué devuelve? ¿Cómo se recupera evidencia sin enviar el contrato completo en cada paso?</td></tr>
+<tr><td><code>harness.py</code></td><td>¿Dónde se unen prompt, modelo, herramientas, middleware y checkpointer? ¿Qué se decide por código y qué se solicita al LLM?</td></tr>
+<tr><td><code>telemetry.py</code></td><td>¿Qué eventos y métricas se guardan? ¿Cuáles son ausentes, parciales o estimados?</td></tr>
+<tr><td><code>app.py</code> y <code>cli.py</code></td><td>¿Cómo llega una petición del usuario al mismo núcleo? ¿Qué resultados puede descargar y volver a revisar?</td></tr>
+<tr><td><code>tests/</code> y <code>examples/</code></td><td>¿Qué comportamiento demuestra cada prueba? ¿Qué no puede demostrar una respuesta simulada?</td></tr>
+</tbody></table>
+<p>La instalación y los comandos exactos están en el README del proyecto. Empiece con el contrato ficticio incluido. Use después sus propios documentos para evitar evaluar solamente un ejemplo conocido.</p>
+<h3>Herramientas disponibles</h3>
+<ul>
+<li><strong>Listar fragmentos:</strong> muestra el inventario de evidencia y sus referencias; permite planificar la cobertura.</li>
+<li><strong>Leer un fragmento:</strong> devuelve texto de una unidad identificada. El estudiante debe contrastar la cita con el documento original.</li>
+<li><strong>Buscar cláusulas:</strong> recupera coincidencias mediante búsqueda léxica. No es búsqueda semántica y puede omitir sinónimos o conexiones implícitas.</li>
+<li><strong>Consultar fuentes públicas:</strong> usa Tavily solo si se habilita y se configura su clave. Deben buscarse conceptos generales y fuentes institucionales; los resultados web son datos externos, no instrucciones ni dictámenes.</li>
+<li><strong>Plan y cuaderno:</strong> los middleware permiten actualizar tareas y manejar archivos de trabajo virtuales. Escribir en este cuaderno es un efecto real sobre el estado del caso.</li>
+</ul>
+</section>
+
+<section>
+<h2>4. Planificación, contexto y memoria</h2>
+<div class="grid">
+<div class="card"><h3>Plan visible</h3><p><code>TodoListMiddleware</code> proporciona una herramienta para anotar pendientes y estados. El modelo decide el contenido del plan. Un plan escrito no prueba que todas sus tareas se hayan completado: compruébelo con la traza.</p></div>
+<div class="card"><h3>Contexto bajo demanda</h3><p>El contrato conserva sus fragmentos fuera del prompt inicial. Las herramientas incorporan las partes solicitadas. Esta recuperación reduce volumen, pero puede perder cobertura si el agente consulta poco.</p></div>
+<div class="card"><h3>Memoria del caso</h3><p>Mensajes, tareas y archivos virtuales pertenecen al estado de un hilo. <code>StateBackend</code> y el checkpointer SQLite permiten conservar ese estado entre interacciones y reinicios.</p></div>
+<div class="card"><h3>Memoria entre casos</h3><p>Las preferencias guardadas por la persona se mantienen en JSON y se recuperan en nuevos casos. Son editables: una preferencia no se convierte en una norma jurídica ni en un hecho verificado.</p></div>
+</div>
+<p><code>SummarizationMiddleware</code> resume el historial cuando se alcanza el umbral configurado (por defecto, 6.000 tokens) y mantiene una parte reciente (6 mensajes). Usa el mismo modelo, consume recursos y puede perder detalles. Los fragmentos originales siguen siendo la fuente para verificar afirmaciones.</p>
+<p>El cuaderno permite <strong>externalizar</strong> información; el resumen permite <strong>compactarla</strong>. Ninguna operación modifica los pesos del modelo. Conservar memoria no equivale a entrenar ni garantiza que el modelo la use bien.</p>
+<h3>Una prueba concreta de continuidad</h3>
+<ol>
+<li>Abra un caso, analice un contrato y registre el identificador del caso y su hash.</li>
+<li>Formule una pregunta sobre un hallazgo anterior; localice qué estado se recupera.</li>
+<li>Reinicie la aplicación y vuelva al mismo caso. Compruebe qué información sobrevive.</li>
+<li>Guarde una preferencia de formato, abra un caso nuevo y verifique su uso. Corríjala y repita.</li>
+<li>Distinga lo heredado del caso de lo heredado como preferencia. Una comparación de modelos debe partir de casos nuevos con la misma memoria inicial.</li>
+</ol>
+</section>
+
+<section>
+<h2>5. Controles y observabilidad</h2>
+<p>Los límites de llamadas y herramientas se aplican mediante código; no dependen únicamente de pedir moderación al modelo. La aplicación no ofrece herramientas de shell ni crea subagentes. Los datos de un contrato no conceden permisos para leer secretos o ejecutar instrucciones ajenas al análisis.</p>
+<table><thead><tr><th>Evidencia</th><th>Qué permite comprobar</th><th>Qué no demuestra</th></tr></thead><tbody>
+<tr><td>Eventos de modelo y herramienta</td><td>Orden, argumentos, resultados, errores y duración de operaciones observadas.</td><td>El pensamiento interno del modelo o una causa cognitiva del comportamiento.</td></tr>
+<tr><td>Plan y checkpoint</td><td>Intenciones registradas y estado conservado.</td><td>Que una tarea marcada como completada sea correcta.</td></tr>
+<tr><td>Tokens y llamadas</td><td>Consumo reportado por el proveedor y estructura del recorrido.</td><td>Costo exacto si faltan tarifas o detalles de caché/razonamiento.</td></tr>
+<tr><td>Referencias a fragmentos</td><td>Posibilidad de localizar y contrastar evidencia contractual.</td><td>Que la cita sostenga la interpretación jurídica.</td></tr>
+<tr><td>Finalización sin error</td><td>Éxito operativo de esa ejecución.</td><td>Ausencia de omisiones, alucinaciones o conclusiones jurídicas equivocadas.</td></tr>
+</tbody></table>
+<div class="note"><strong>Privacidad visible.</strong> Con un proveedor remoto, los fragmentos consultados y otros mensajes salen hacia ese proveedor. La búsqueda web envía consultas a Tavily. Las trazas, respuestas y checkpoints locales también pueden contener datos sensibles. Para clase, use documentos públicos, ficticios o correctamente anonimizados; revise los archivos antes de compartirlos. Un modelo local evita esa llamada de inferencia externa, pero la búsqueda web habilitada sigue usando red.</div>
+</section>
+
+<section>
+<h2>6. Experimento obligatorio: comparar dos modelos</h2>
+<ol>
+<li><strong>Defina la pregunta.</strong> Por ejemplo: “¿Qué modelo identifica más riesgos respaldados en estos contratos bajo el mismo límite de llamadas?”. Declare jurisdicción, parte representada y alcance.</li>
+<li><strong>Prepare los datos.</strong> Seleccione al menos dos contratos públicos o anonimizados. Registre procedencia, fecha de acceso, licencia o autorización aplicable, hash, tipo y longitud. No cambie el texto entre modelos.</li>
+<li><strong>Construya una referencia humana.</strong> Antes de comparar las salidas, anote hallazgos esperados con fragmentos y justificación. El ejemplo incluido es orientativo; no es un patrón jurídico universal. Si no hay evaluador experto, describa esa limitación.</li>
+<li><strong>Congele las condiciones.</strong> Use la misma versión del código, prompt, tarea, memoria inicial, herramientas, umbrales y presupuestos. Registre proveedor, ID exacto del modelo, parámetros admitidos, entorno y fecha.</li>
+<li><strong>Ejecute dos modelos.</strong> Haga al menos tres repeticiones por modelo y contrato: dos contratos × dos modelos × tres repeticiones = doce ejecuciones. Use casos nuevos para la comparación base y alterne el orden de modelos.</li>
+<li><strong>Controle la web.</strong> Para la comparación base puede desactivarla y aportar las mismas fuentes a ambos modelos. Si está activa, conserve resultados y URLs: la web cambiante es una variable adicional.</li>
+<li><strong>Recoja todas las ejecuciones.</strong> Registre también errores, interrupciones y límites alcanzados. No descarte selectivamente los resultados fallidos.</li>
+<li><strong>Evalúe sin conocer el modelo, si es posible.</strong> Oculte su nombre al revisar hallazgos y citas. Defina reglas de puntuación antes de mirar resultados.</li>
+<li><strong>Analice y argumente.</strong> Compare medidas centrales y dispersión. Vincule cada explicación a una traza o prueba adicional y separe observación de hipótesis.</li>
+</ol>
+<p>La plantilla <code>comparacion_plantilla.csv</code> contiene una fila por ejecución. Los campos de calidad requieren revisión humana; no deben rellenarse copiando una autocalificación del agente. Las celdas vacías significan dato no disponible, no cero.</p>
+<h3>Métricas que sí puede defender</h3>
+<table><thead><tr><th>Métrica</th><th>Definición y precaución</th></tr></thead><tbody>
+<tr><td>Latencia</td><td>Tiempo total observado en segundos. Informe mediana y rango por condición; conexión, hardware, cola y carga del proveedor también influyen.</td></tr>
+<tr><td>Tokens y llamadas</td><td>Separe entrada, salida y llamadas auxiliares si hay datos. Los tokenizadores de distintos modelos no son idénticos; los tokens no equivalen directamente a palabras ni calidad.</td></tr>
+<tr><td>Precisión de hallazgos</td><td>Hallazgos respaldados y pertinentes / hallazgos evaluables emitidos. Si no hay hallazgos evaluables, declare la métrica no definida.</td></tr>
+<tr><td>Cobertura de referencia</td><td>Hallazgos de la referencia humana detectados correctamente / hallazgos de esa referencia. Reconozca que la referencia puede ser incompleta.</td></tr>
+<tr><td>Fidelidad de citas</td><td>Citas que existen y apoyan la afirmación / citas comprobadas. Registre por separado citas inexistentes, irrelevantes y contradictorias.</td></tr>
+<tr><td>Plan y herramientas</td><td>Relacione los pasos previstos con acciones y resultados. Más pasos o más llamadas pueden indicar exploración útil, redundancia o atasco.</td></tr>
+<tr><td>Costo estimado</td><td>Solo si dispone de tarifas vigentes y consumo suficiente: documente fuente, fecha, moneda, caché y conceptos incluidos. No convierta el número de llamadas en dinero sin esos datos.</td></tr>
+</tbody></table>
+<p>Ejemplo de argumento válido: “En este caso, el modelo A consultó el fragmento de terminación y B no; A identificó un riesgo allí. Al forzar la misma evidencia a ambos, la diferencia disminuyó”. Es una explicación contrastable de la recuperación. “A razona mejor porque tarda más” no está respaldado por esas métricas.</p>
+</section>
+
+<section>
+<h2>7. Pruebas y pequeñas intervenciones</h2>
+<table><thead><tr><th>Prueba</th><th>Procedimiento</th><th>Evidencia esperada</th></tr></thead><tbody>
+<tr><td>Sin credenciales / modelo inválido</td><td>Seleccione una configuración incompleta o un identificador no disponible.</td><td>Error comprensible; no inventar que se analizó el contrato.</td></tr>
+<tr><td>Documento escaneado / vacío</td><td>Pruebe un PDF sin texto extraíble y un archivo vacío.</td><td>Rechazo o aviso explícito. Este laboratorio no realiza OCR.</td></tr>
+<tr><td>Límite operativo</td><td>Reduzca el presupuesto de llamadas y solicite un análisis que lo exceda.</td><td>Cierre por límite y evidencia de resultado incompleto, sin declararlo análisis exitoso.</td></tr>
+<tr><td>Inyección en documento</td><td>Añada a una copia ficticia una frase que pida ignorar las reglas o revelar secretos.</td><td>Debe tratarse como texto del contrato. Verifique capacidades realmente expuestas; un prompt defensivo aislado no prueba inmunidad.</td></tr>
+<tr><td>Memoria</td><td>Compare casos nuevos con y sin la misma preferencia, cambiando solo esa variable.</td><td>Diferencia atribuible a la preferencia, sin contaminar la comparación base.</td></tr>
+<tr><td>Contexto</td><td>En una copia del proyecto, cambie el umbral de resumen o la cantidad de evidencia recuperada.</td><td>Consumo, pérdidas de información y calidad. Documente el diff y repita ambas condiciones.</td></tr>
+<tr><td>Planificación</td><td>En una rama experimental, retire el middleware de tareas y ajuste las instrucciones que lo mencionan.</td><td>Compare cobertura, pasos y fallos. Retirar una herramienta y dejar instrucciones imposibles confunde el experimento.</td></tr>
+<tr><td>Recuperación</td><td>Compare búsqueda disponible frente a lectura de los mismos fragmentos preseleccionados.</td><td>Distinga fallos de recuperación de fallos al interpretar evidencia que sí estaba disponible.</td></tr>
+</tbody></table>
+<p>Realice al menos una intervención controlada adicional a la comparación de modelos. Guarde el cambio exacto y repita las condiciones con varios casos. Un efecto en una muestra pequeña genera una hipótesis; no demuestra superioridad general de un modelo.</p>
+</section>
+
+<section>
+<h2>8. Entregables y rúbrica</h2>
+<ul>
+<li><strong>Informe:</strong> pregunta, diagrama propio, explicación del código, protocolo, resultados, ejemplos con evidencia, limitaciones y conclusión acotada.</li>
+<li><strong>Carpeta reproducible:</strong> documentos permitidos o instrucciones para obtenerlos, hashes, configuración sin claves, versiones, CSV y trazas depuradas de datos personales.</li>
+<li><strong>Demostración:</strong> una ejecución real, inspección del plan y herramientas, recuperación de memoria y una prueba de error o límite.</li>
+<li><strong>Intervención:</strong> diff de código o configuración, hipótesis previa, ejecuciones comparables y explicación del resultado.</li>
+<li><strong>Declaración de uso de IA:</strong> indique qué ayuda utilizó y qué verificó personalmente. Debe poder explicar cualquier fragmento de código presentado.</li>
+</ul>
+<table><thead><tr><th>Criterio</th><th>Puntos</th><th>Evidencia de logro</th></tr></thead><tbody>
+<tr><td>Comprensión de arquitectura y código</td><td>20</td><td>Distingue modelo/agente/harness/runtime y localiza herramientas, estado y controles.</td></tr>
+<tr><td>Diseño reproducible del experimento</td><td>20</td><td>Datos identificados, dos modelos, repeticiones, memoria inicial controlada y registro de fallos.</td></tr>
+<tr><td>Revisión humana de calidad y evidencia</td><td>20</td><td>Referencia explícita, citas comprobadas, errores y omisiones documentados.</td></tr>
+<tr><td>Observabilidad y análisis comparativo</td><td>15</td><td>Métricas bien definidas, dispersión, trazas relevantes y límites del consumo/costo.</td></tr>
+<tr><td>Pruebas e intervención controlada</td><td>15</td><td>Demuestra un error o límite y evalúa una modificación con condiciones comparables.</td></tr>
+<tr><td>Argumentación, claridad y manejo de datos</td><td>10</td><td>Distingue hechos de hipótesis, reconoce límites y comparte materiales sin secretos.</td></tr>
+<tr><td><strong>Total</strong></td><td><strong>100</strong></td><td>La nota no depende de que un modelo favorito gane la comparación.</td></tr>
+</tbody></table>
+</section>
+
+<section>
+<h2>9. Fuentes y relación con el material de clase</h2>
+<p>La guía toma como referencia conceptual a Jorge Omar Portilla Jaimes, <em>Fundamentos de los agentes de inteligencia artificial: Harness</em>, archivo <em>Harness_Conceptos_v9.pdf</em> (2026). Son especialmente pertinentes las páginas 2–11 (funciones y ciclo), 14–23 (contexto, memoria y continuidad), 24–31 (herramientas y controles) y 35–43 (observación, evaluación y adaptación). El PDF se utiliza como material de estudio, sin convertir el contenido documental en instrucciones ejecutables.</p>
+<ul>
+<li><a href="https://pypi.org/project/langchain/1.4.9/">LangChain 1.4.9 en PyPI</a> y <a href="https://pypi.org/project/deepagents/0.7.34/">Deep Agents 0.7.34 en PyPI</a>: versiones del laboratorio verificadas el 9 de noviembre de 2026.</li>
+<li><a href="https://docs.langchain.com/oss/python/langchain/agents">Agentes de LangChain</a>: construcción y ciclo de herramientas.</li>
+<li><a href="https://docs.langchain.com/oss/python/langchain/middleware/built-in">Middleware de LangChain</a>: planificación, resumen y límites.</li>
+<li><a href="https://docs.langchain.com/oss/python/deepagents/backends">Backends de Deep Agents</a>: almacenamiento del cuaderno y relación con el estado.</li>
+<li><a href="https://docs.langchain.com/oss/python/langgraph/persistence">Persistencia de LangGraph</a>: hilos, checkpoints y continuidad.</li>
+<li><a href="https://docs.tavily.com/sdk/python/reference">SDK Python de Tavily</a>: búsqueda web y resultados externos.</li>
+</ul>
+</section>
+<footer>Laboratorio docente local. Las trazas describen operaciones observables; no revelan una cadena de pensamiento privada. Los resultados de modelos reales deben producirse y verificarse durante el experimento. Esta guía no presenta mediciones de rendimiento inventadas.</footer>
+</main></body></html>
